@@ -12,6 +12,20 @@
   --accent: #1f883d;
   --accent-hover: #1a7f37;
   --danger: #cf222e;
+  --shadow: rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- 深色主題:只覆寫 CSS 變數,其餘樣式共用 ---------- */
+:root[data-theme="dark"] {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --border: #30363d;
+  --accent: #2ea043;
+  --accent-hover: #3fb950;
+  --danger: #f85149;
+  --shadow: rgba(0, 0, 0, 0.4);
 }
 
 body {
@@ -34,13 +48,37 @@ body {
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 24px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 3px var(--shadow);
+}
+
+/* ---------- 標題列:標題置左、主題切換鈕置右 ---------- */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
 h1 {
-  margin: 0 0 20px;
+  margin: 0;
   font-size: 1.5rem;
-  text-align: center;
+}
+
+.btn-theme {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-theme:hover {
+  border-color: var(--accent);
 }
 
 /* ---------- 新增表單 ---------- */
@@ -79,6 +117,37 @@ h1 {
 
 .btn-add:hover {
   background: var(--accent-hover);
+}
+
+/* ---------- 篩選按鈕列 ---------- */
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.btn-filter {
+  flex: 1;
+  padding: 6px 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-filter:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+/* 目前選中的篩選按鈕 */
+.btn-filter.is-active {
+  color: #fff;
+  font-weight: 600;
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 /* ---------- 清單 ---------- */
@@ -170,6 +239,10 @@ h1 {
 @media (max-width: 420px) {
   .app {
     padding: 16px;
+  }
+
+  .app-header {
+    flex-direction: column;
   }
 
   .todo-form {

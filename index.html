@@ -8,7 +8,13 @@
 </head>
 <body>
   <main class="app">
-    <h1>📝 我的待辦清單</h1>
+    <!-- 標題列:標題 + 深色模式切換按鈕 -->
+    <header class="app-header">
+      <h1>📝 我的待辦清單</h1>
+      <button id="theme-toggle" class="btn-theme" type="button" aria-pressed="false">
+        🌙 深色模式
+      </button>
+    </header>
 
     <!-- 新增待辦的表單 -->
     <form id="todo-form" class="todo-form" autocomplete="off">
@@ -23,6 +29,13 @@
       >
       <button type="submit" class="btn-add">新增</button>
     </form>
+
+    <!-- 篩選按鈕列:全部 / 未完成 / 已完成 -->
+    <div class="filter-bar" role="group" aria-label="篩選待辦事項">
+      <button type="button" class="btn-filter is-active" data-filter="all" aria-pressed="true">全部</button>
+      <button type="button" class="btn-filter" data-filter="active" aria-pressed="false">未完成</button>
+      <button type="button" class="btn-filter" data-filter="completed" aria-pressed="false">已完成</button>
+    </div>
 
     <!-- 待辦清單本體,內容由 app.js 動態產生 -->
     <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
