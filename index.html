@@ -8,11 +8,12 @@
 </head>
 <body>
   <main class="app">
-    <!-- 標題列:標題 + 深色模式切換按鈕 -->
     <header class="app-header">
       <h1>📝 我的待辦清單</h1>
-      <button id="theme-toggle" class="btn-theme" type="button" aria-pressed="false">
-        🌙 深色模式
+      <!-- 深色模式切換 -->
+      <button id="theme-toggle" type="button" class="btn-theme" aria-pressed="false">
+        <span id="theme-icon">🌙</span>
+        <span id="theme-label">深色模式</span>
       </button>
     </header>
 
@@ -30,8 +31,8 @@
       <button type="submit" class="btn-add">新增</button>
     </form>
 
-    <!-- 篩選按鈕列:全部 / 未完成 / 已完成 -->
-    <div class="filter-bar" role="group" aria-label="篩選待辦事項">
+    <!-- 篩選:全部 / 未完成 / 已完成 -->
+    <div class="filters" role="group" aria-label="篩選待辦事項">
       <button type="button" class="btn-filter is-active" data-filter="all" aria-pressed="true">全部</button>
       <button type="button" class="btn-filter" data-filter="active" aria-pressed="false">未完成</button>
       <button type="button" class="btn-filter" data-filter="completed" aria-pressed="false">已完成</button>
